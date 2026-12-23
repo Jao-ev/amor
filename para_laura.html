@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160b12">
+<title>Para Laura — uma página feita com carinho</title>
+<style>
+:root{--bg:#10090e;--panel:#1c1019;--panel2:#24131e;--rose:#ff789f;--pink:#ffc0d1;--cream:#fff3f4;--muted:#c8aeb9;--line:#563044}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#51233b 0%,#1c1019 38%,var(--bg) 75%);color:var(--cream);font-family:Georgia,"Times New Roman",serif;line-height:1.7}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.wrap{width:min(100% - 32px,980px);margin:auto}
+.top{padding:18px 0;border-bottom:1px solid #ffffff12;text-align:center;color:var(--pink);font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:70px 0 56px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"♡";position:absolute;color:#ff789f18;font-size:240px;pointer-events:none}
+.hero:before{left:-45px;top:15%}.hero:after{right:-35px;bottom:5%;font-size:190px}
+.eyebrow{color:var(--rose);font:600 11px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+h1{font-size:clamp(48px,9vw,92px);font-weight:400;line-height:1.02;margin:18px 0 16px;letter-spacing:-.045em}
+h1 em{color:var(--pink);font-style:italic}
+.subtitle{max-width:540px;margin:0 auto 30px;color:var(--muted);font-size:18px}
+.primary{border:1px solid #ff9db8;background:linear-gradient(135deg,#ff789f,#c83e70);color:#260d19;padding:14px 25px;border-radius:999px;font:700 13px system-ui,sans-serif;box-shadow:0 10px 35px #ff4d872e;transition:.2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.tiny{font:11px system-ui,sans-serif;color:#a98b99;margin-top:16px}
+.section{padding:76px 0}
+.section-title{text-align:center;font-size:clamp(30px,5vw,48px);font-weight:400;line-height:1.15;margin:10px 0 14px}
+.section-lead{text-align:center;color:var(--muted);max-width:610px;margin:0 auto 32px}
+.card{background:linear-gradient(145deg,#281522,#1a1018);border:1px solid #ffffff13;border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 60px #0003}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.count{background:#10090e80;border:1px solid #ffffff12;border-radius:16px;padding:17px 8px;text-align:center}
+.count strong{display:block;color:var(--pink);font-size:clamp(25px,5vw,40px);font-weight:400;line-height:1.2}
+.count span{display:block;color:var(--muted);font:10px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-top:7px}
+.note{text-align:center;color:var(--muted);font:12px system-ui,sans-serif;margin-top:17px}
+.letter{max-width:760px;margin:auto;color:#f7e8ed;font-size:18px}
+.letter p{margin:0 0 17px}
+.signature{color:var(--pink);font-style:italic;font-size:25px;margin-top:25px!important}
+.timeline{display:grid;gap:14px;max-width:700px;margin:34px auto 0}
+.moment{display:grid;grid-template-columns:115px 1fr;gap:20px;align-items:start;padding:20px;border:1px solid #ffffff12;border-radius:18px;background:#1d111a}
+.date{color:var(--rose);font:700 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding-top:5px}
+.moment h3{font-size:20px;font-weight:400;margin:0 0 5px}.moment p{margin:0;color:var(--muted);font-size:15px}
+.future{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.future article{background:#1d111a;border:1px solid #ffffff12;border-radius:18px;padding:22px;text-align:center}
+.future b{display:block;color:var(--pink);font-size:27px;font-weight:400;margin-bottom:8px}
+.future span{font:12px system-ui,sans-serif;color:var(--muted)}
+.media-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.tool{background:#1d111a;border:1px solid #ffffff14;border-radius:18px;padding:20px}
+.tool h3{font-size:19px;font-weight:400;margin:0 0 8px}
+.tool p{font:12px/1.6 system-ui,sans-serif;color:var(--muted);margin:0 0 14px}
+input[type=file]{width:100%;font:12px system-ui,sans-serif;color:var(--muted)}
+.preview{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
+.preview img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid #ffffff20}
+audio{width:100%;margin-top:12px}
+.footer{text-align:center;padding:45px 0 60px;color:#b697a5;font:12px system-ui,sans-serif}
+.heart{color:var(--rose);font-size:22px}
+.hidden{display:none}
+.reveal{animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:650px){.hero{min-height:78vh}.counter-grid{grid-template-columns:repeat(2,1fr)}.future{grid-template-columns:1fr}.media-tools{grid-template-columns:1fr}.moment{grid-template-columns:1fr;gap:4px}.preview{grid-template-columns:repeat(3,1fr)}.section{padding:58px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">um pequeno lugar na internet feito especialmente para você</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">para Laura, com carinho</div>
+    <h1>Tem coisas que o<br><em>tempo não apaga</em></h1>
+    <p class="subtitle">Algumas histórias merecem ser lembradas com calma — e algumas pessoas continuam sendo especiais, mesmo depois de tantos capítulos.</p>
+    <button class="primary" id="openLetter">Abrir minha mensagem ♡</button>
+    <div class="tiny">feito com carinho · 14 de fevereiro de 2024</div>
+  </div>
+</header>
+
+<main>
+<section class="section wrap">
+  <div class="eyebrow" style="text-align:center">desde o nosso primeiro encontro</div>
+  <h2 class="section-title">O tempo desde que nos conhecemos</h2>
+  <p class="section-lead">14 de fevereiro de 2024 — uma data que ganhou um significado especial na minha história.</p>
+  <div class="card">
+    <div class="counter-grid" aria-label="Tempo desde que nos conhecemos">
+      <div class="count"><strong id="years">0</strong><span>anos</span></div>
+      <div class="count"><strong id="months">0</strong><span>meses</span></div>
+      <div class="count"><strong id="days">0</strong><span>dias</span></div>
+      <div class="count"><strong id="hours">0</strong><span>horas</span></div>
+    </div>
+    <div class="note">Cada segundo conta uma parte da nossa história</div>
+  </div>
+</section>
+
+<section class="section wrap" id="message">
+  <div class="eyebrow" style="text-align:center">o que eu queria te dizer</div>
+  <h2 class="section-title">Uma carta para você</h2>
+  <p class="section-lead">Sem pressa, sem cobrança — só algumas palavras que vêm do coração.</p>
+  <div class="card letter">
+    <p>Laura, eu nem sempre sei encontrar as palavras certas, mas sei muito bem o que sinto por você. Desde 14 de fevereiro de 2024, você se tornou alguém muito especial para mim, e eu guardo com carinho o fato de nossos caminhos terem se cruzado.</p>
+    <p>Eu sei que a gente passou por momentos difíceis. A nossa briga em 2025 e o tempo em que ficamos afastados não foram fáceis para mim. Senti falta das nossas conversas, das risadas e da proximidade que a gente tinha. Não quero fingir que nada aconteceu; quero aprender com aquilo e fazer diferente daqui para frente.</p>
+    <p>Também sei que você está vivendo seu próprio processo para superar o que aconteceu com o Gustavo. Não quero competir com ninguém, apressar seu coração ou fazer você se sentir pressionada. Quero respeitar seu tempo e, acima de tudo, quero que você fique bem.</p>
+    <p>Mas preciso ser sincero: eu te amo. E quando penso no futuro, imagino a possibilidade de construir algo bonito ao seu lado. Penso em namorar você, dividir os dias, crescer juntos e, quem sabe, um dia casar, ter nossa casa, nossos filhos e uma família. Não como uma cobrança ou uma promessa que você precise fazer agora, mas como um sonho que existe dentro de mim.</p>
+    <p>Não espero que tudo seja perfeito. Quero uma relação com conversa, respeito, paciência e cuidado. Quero rir com você nos dias leves e saber conversar nos dias difíceis. Quero que a gente possa construir lembranças novas, sem deixar que os erros antigos decidam tudo por nós.</p>
+    <p>Eu fico feliz por estarmos nos aproximando novamente. Não sei exatamente o que o futuro reserva, mas sei que você é importante para mim e que meu carinho é verdadeiro. Obrigado por fazer parte da minha história.</p>
+    <p class="signature">Com carinho, de alguém que te ama ♡</p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="eyebrow" style="text-align:center">alguns capítulos</div>
+  <h2 class="section-title">Nossa pequena linha do tempo</h2>
+  <div class="timeline">
+    <article class="moment"><div class="date">14 fev 2024</div><div><h3>O dia em que nos conhecemos</h3><p>Uma data que ficou guardada e que sempre vai fazer parte dessa história.</p></div></article>
+    <article class="moment"><div class="date">2025</div><div><h3>Um capítulo difícil</h3><p>A briga e o afastamento ensinaram que carinho também precisa de diálogo, paciência e cuidado.</p></div></article>
+    <article class="moment"><div class="date">Agora</div><div><h3>Uma nova aproximação</h3><p>Uma oportunidade de conversar, se conhecer de novo e descobrir com calma o que pode nascer daqui.</p></div></article>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="eyebrow" style="text-align:center">sonhos, não cobranças</div>
+  <h2 class="section-title">O futuro que eu imagino</h2>
+  <p class="section-lead">Não é sobre exigir que a vida aconteça de um jeito. É sobre compartilhar, com sinceridade, os sonhos que moram em mim.</p>
+  <div class="future">
+    <article><b>♡</b><span>Um namoro construído com respeito e parceria</span></article>
+    <article><b>⌂</b><span>Uma casa cheia de paz, risadas e lembranças</span></article>
+    <article><b>∞</b><span>Quem sabe, um casamento e uma família no futuro</span></article>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="eyebrow" style="text-align:center">deixe com a sua cara</div>
+  <h2 class="section-title">Música</h2>
+  <p class="section-lead">Escolha uma música que tenha significado para vocês. O arquivo fica no seu dispositivo e não é enviado para nenhum servidor por esta página.</p>
+  <div class="media-tools" style="grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto">
+    <div class="tool"><h3>Uma trilha especial</h3><p>Escolha uma música salva no seu dispositivo para tocar enquanto lê esta página.</p><input id="song" type="file" accept="audio/*"><audio id="audio" controls class="hidden"></audio></div>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="heart">♥</div><p>Feito com carinho para Laura</p><p>Que toda história seja escrita com respeito, verdade e gentileza</p></footer>
+
+<script>
+const start = new Date(2024, 1, 14, 0, 0, 0);
+function updateCounter(){
+  const now = new Date();
+  let y=now.getFullYear()-start.getFullYear();
+  let m=now.getMonth()-start.getMonth();
+  let d=now.getDate()-start.getDate();
+  if(d<0){m--; const prevMonth=new Date(now.getFullYear(),now.getMonth(),0); d+=prevMonth.getDate();}
+  if(m<0){y--;m+=12;}
+  const elapsed=Math.max(0,now-start);
+  document.getElementById('years').textContent=Math.max(0,y);
+  document.getElementById('months').textContent=Math.max(0,m);
+  document.getElementById('days').textContent=Math.max(0,d);
+  document.getElementById('hours').textContent=Math.floor(elapsed/3600000)%24;
+}
+updateCounter();setInterval(updateCounter,60000);
+document.getElementById('openLetter').addEventListener('click',()=>{
+  document.getElementById('message').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('song').addEventListener('change',e=>{
+  const audio=document.getElementById('audio');const file=e.target.files[0];
+  if(file){audio.src=URL.createObjectURL(file);audio.classList.remove('hidden');}
+});
+</script>
+</body>
+</html>
